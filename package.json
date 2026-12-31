@@ -1,0 +1,50 @@
+{
+  "name": "queue_app",
+  "version": "0.0.1",
+  "description": "PostgreSQL-backed electronic citizen queue API built with NestJS.",
+  "author": "",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "build": "nest build",
+    "deploy": "nest deploy",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:debug": "nest start --debug --watch",
+    "start:prod": "node dist/src/main.js",
+    "lint": "oxlint --type-aware src/",
+    "prisma:generate": "prisma generate --config prisma7.config.ts",
+    "db:setup": "psql -f database/01_schema.sql -f database/02_triggers.sql -f database/03_functions.sql -f database/04_seed.sql"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.5.1",
+    "@nestjs/config": "^12.1.1",
+    "@nestjs/core": "^12.5.1",
+    "@nestjs/jwt": "^12.0.5",
+    "@nestjs/platform-express": "^12.5.1",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.0.13",
+    "@nestjs/mau": "^0.2.9",
+    "@nestjs/schematics": "^12.0.13",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "oxlint": "^1.94.0",
+    "oxlint-tsgolint": "^7.0.2007",
+    "prettier": "^3.10.1",
+    "prisma": "^7.10.1",
+    "source-map-support": "^0.5.21",
+    "typescript": "^6.0.3"
+  }
+}
